@@ -7,7 +7,7 @@ export function EntryText({ entry }: { entry: TimelineEntry }) {
   const [primary, ...others] = entry.kind === "project" ? entry.links : [];
 
   return (
-    <div data-progress="short" className="scene-text">
+    <div data-progress="short">
       <div className="rise">
         <time dateTime={date} className="mb-1.5 block text-[17px] font-semibold text-brand md:mb-2 md:text-xl">
           {when}

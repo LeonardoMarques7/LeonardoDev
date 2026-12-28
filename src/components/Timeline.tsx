@@ -2,7 +2,7 @@ import { TIMELINE } from "../content/timeline";
 import type { TimelineEntry } from "../content/types";
 import { DemoVideo } from "../demos/DemoVideo";
 import { DemoWindow } from "../demos/DemoWindow";
-import entrance from "../images/web-summit-entrance.webp";
+import team from "../images/web-summit-team.webp";
 import { EntryText } from "./EntryText";
 import { ZoomPhoto } from "./ZoomPhoto";
 
@@ -12,12 +12,12 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
       <li id={entry.id} className="entry entry-event">
         <EntryText entry={entry} />
         <ZoomPhoto
-          src={entrance}
-          alt="Entrada do Web Summit Rio, com um painel laranja e pessoas de mochila, de costas, chegando ao evento"
+          src={team}
+          alt="Leonardo, à direita, com três colegas de rosto desfocado, em frente ao painel laranja do Web Summit Rio"
           caption={entry.caption}
-          width={800}
-          height={533}
-          focus="50% 50%"
+          width={1600}
+          height={1280}
+          focus="50% 78%"
         />
       </li>
     );

@@ -20,8 +20,8 @@ export function WorkSection() {
         src={desk}
         alt="Leonardo de óculos e moletom azul, com um monitor cheio de código atrás"
         caption="Esta é a minha mesa. Postei a foto quando comecei na LBN."
-        width={800}
-        height={740}
+        width={1600}
+        height={1480}
         focus="50% 62%"
       />
       <DeliverySteps steps={DELIVERY_STEPS} />
@@ -32,8 +32,8 @@ export function WorkSection() {
             src={badge}
             alt="Mão segurando o crachá do Web Summit Rio com o nome Leonardo Emanuel, na chegada ao evento"
             caption="Meu crachá, chegando ao Web Summit Rio."
-            width={800}
-            height={800}
+            width={1600}
+            height={1600}
             focus="50% 45%"
           />
           <ul className="cards">

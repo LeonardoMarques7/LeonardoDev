@@ -36,7 +36,7 @@ export const TIMELINE: readonly TimelineEntry[] = [
     title: "Web Summit Rio",
     shortTitle: "Web Summit",
     text: "Minha primeira viagem a trabalho. Senti aquele frio na barriga e passei os dias falando dos nossos produtos com gente que eu nunca tinha visto.",
-    caption: "Esta é a entrada do evento. Fiquei nervoso, nem tudo saiu perfeito, e cada conversa me ensinou alguma coisa.",
+    caption: "Nós quatro no evento, eu à direita. Fiquei nervoso, nem tudo saiu perfeito, e cada conversa me ensinou alguma coisa.",
   },
   {
     kind: "project",

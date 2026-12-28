@@ -31,19 +31,12 @@ test("as janelas só são baixadas quando a pessoa chega perto", async ({ page, 
   await expect(page.locator("[data-demo=dormeaqui]")).toHaveAttribute("data-status", "waiting");
 });
 
-test("a foto da abertura cresce com a rolagem", async ({ page, isMobile }) => {
+test("a foto da abertura cresce com a rolagem", async ({ page }) => {
   await page.goto("/");
-  const photo = page.locator("#inicio .zoom-frame");
-  // Fração visível: no celular o recorte em volta da foto some; no computador ela muda de escala
-  const size = () =>
-    photo.evaluate((element: HTMLElement) => {
-      const { clipPath } = getComputedStyle(element);
-      return clipPath === "none" ? element.getBoundingClientRect().width / element.offsetWidth : 1 - parseFloat(clipPath.replace("inset(", "").replace("calc(", "")) / 100;
-    });
-  await page.waitForTimeout(200);
-  const before = await size();
-  await page.evaluate((mobile) => window.scrollTo({ top: window.innerHeight * (mobile ? 1 : 0.7), behavior: "instant" }), isMobile);
-  await expect.poll(size).toBeGreaterThan(before + 0.2);
+  const width = () => page.locator("#inicio .zoom-frame").evaluate((element: HTMLElement) => element.getBoundingClientRect().width / element.offsetWidth);
+  await expect.poll(width).toBeLessThan(0.97);
+  await page.evaluate(() => window.scrollTo({ top: window.innerHeight, behavior: "instant" }));
+  await expect.poll(width).toBeGreaterThan(0.99);
 });
 
 test("no computador, as etapas de uma entrega respondem ao clique", async ({ page, isMobile }) => {
@@ -104,15 +97,6 @@ test.describe("navegação do celular", () => {
     expect(await demo.locator("video").evaluate((video: HTMLVideoElement) => video.paused)).toBe(true);
   });
 
-  test("os links da abertura só recebem toque depois de aparecer", async ({ page }) => {
-    await page.goto("/");
-    const email = page.locator("#inicio").getByRole("link", { name: "Enviar e-mail" });
-    await expect(email).not.toBeInViewport();
-    await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.25, behavior: "instant" }));
-    await expect(email).toBeInViewport();
-    await email.click({ trial: true });
-  });
-
   test("os alvos de toque têm pelo menos 44 px", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/");
@@ -145,8 +129,8 @@ test("as fotos mantêm a proporção do recorte", async ({ page, isMobile }) => 
   expect(await ratioOf(/crachá do Web Summit Rio/)).toBeCloseTo(expected, 1);
 });
 
-test("a foto do Web Summit aparece inteira", async ({ page }) => {
+test("a foto do Web Summit aparece inteira no celular", async ({ page, isMobile }) => {
   await page.goto("/");
-  const box = await page.getByRole("img", { name: /Entrada do Web Summit/ }).evaluate((element: HTMLElement) => element.offsetWidth / element.offsetHeight);
-  expect(box).toBeCloseTo(3 / 2, 1);
+  const box = await page.getByRole("img", { name: /três colegas/ }).evaluate((element: HTMLElement) => element.offsetWidth / element.offsetHeight);
+  expect(box).toBeCloseTo(isMobile ? 5 / 4 : 3 / 2, 1);
 });

@@ -45,7 +45,8 @@
 [data-live] .reveal-word { opacity: clamp(.16, (var(--p) - var(--i)) * 9, 1); }
 
 /* Zoom: fotos e janelas crescem até ocupar a página */
-.zoom { max-width: 1080px; margin: 44px auto 24px; text-align: center; }
+/* As fotos têm 800 px de detalhe: maiores que isso, perdem nitidez */
+.zoom { max-width: 800px; margin: 44px auto 24px; text-align: center; }
 .zoom figcaption { max-width: 620px; margin-inline: auto; padding-top: 18px; color: var(--color-muted); }
 .zoom-frame { aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius-card); }
 .zoom-photo { width: 100%; height: 100%; object-fit: cover; }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeIndex, endOfPageProgress, entryProgress, sceneProgress } from "./progress";
+import { activeIndex, endOfPageProgress, entryProgress } from "./progress";
 
 describe("entryProgress", () => {
   it("vai de 0, abaixo da tela, a 1 conforme o bloco sobe", () => {
@@ -19,19 +19,6 @@ describe("endOfPageProgress", () => {
   it("completa a entrada quando a página acaba", () => {
     expect(endOfPageProgress(1000, 1000)).toBe(1);
     expect(endOfPageProgress(3000, 1000)).toBe(0);
-  });
-});
-
-describe("sceneProgress", () => {
-  it("percorre a cena enquanto ela está presa na tela", () => {
-    const at = (top: number) => sceneProgress({ top, height: 2000 }, 1000);
-    expect(at(300)).toBe(0);
-    expect(at(-500)).toBeCloseTo(0.5);
-    expect(at(-1400)).toBe(1);
-  });
-
-  it("não divide por zero quando a cena cabe na tela", () => {
-    expect(sceneProgress({ top: 0, height: 800 }, 1000)).toBeCloseTo(0);
   });
 });
 

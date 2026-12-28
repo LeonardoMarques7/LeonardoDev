@@ -1,10 +1,5 @@
-/* Celular: o mesmo conteúdo do computador, em cenas de tela cheia e com navegação própria */
+/* Celular: o mesmo conteúdo do computador, com navegação própria */
 @media (max-width: 760px) {
-  :root {
-    /* Altura estável da tela, e o espaço que a barra do navegador pode ocupar embaixo */
-    --screen: 100lvh;
-    --browser-bar: calc(100lvh - 100svh);
-  }
   body { font-size: 17px; line-height: 26px; }
   h1 { font-size: clamp(56px, 17vw, 66px); }
   h2 { font-size: 42px; }
@@ -38,9 +33,9 @@
   .entry-plain { padding-block: 28px; border-top: 1px solid var(--color-frame); scroll-margin-top: 48px; }
   .entry-plain .entry-title { font-size: 30px; }
 
-  /* Foto deitada aparece inteira, quase de borda a borda */
+  /* A foto da equipe aparece inteira, quase de borda a borda */
   .entry-event .zoom { margin-inline: -8px; }
-  .entry-event .zoom-frame { aspect-ratio: 3 / 2; }
+  .entry-event .zoom-frame { aspect-ratio: 5 / 4; }
   .entry-event figcaption { padding-inline: 8px; }
   [data-live] .entry-event .zoom-photo { transform: none; }
 
@@ -66,31 +61,4 @@
   .hero-links li:first-child a, .footer-links li:first-child a { background: var(--color-brand); color: #ffffff; }
   .footer-links { display: grid; gap: 10px; }
   .footer-links a { display: flex; justify-content: center; min-height: 56px; }
-}
-
-/*
- * Cenas presas na tela. --q vai de 0 a 1 durante a cena:
- * --grow é a foto ou a janela crescendo, --panel é o texto final aparecendo.
- * Valem desde o primeiro desenho, antes do JavaScript, para a página não pular ao carregar.
- */
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .scene { --q: 0; padding: 0; margin-inline: -20px; }
-  .scene-hero { margin-inline: 0; }
-  .scene-stage { position: sticky; top: 0; height: var(--screen); overflow: hidden; }
-  .scene .rise { opacity: 1; transform: none; }
-
-  .scene-photo { height: calc(2.3 * var(--screen)); --rest: 36%; --grow: clamp(0, var(--q) * 1.7, 1); --panel: clamp(0, (var(--q) - .6) * 7, 1); }
-  .scene-photo .scene-text { position: absolute; inset: 0 0 auto; padding: 84px 20px 0; opacity: calc(1 - var(--grow) * 2.4); }
-  .scene-hero .scene-text { z-index: 2; height: 100%; padding-top: 76px; opacity: 1; pointer-events: none; }
-  .scene-hero h1 { opacity: calc(1 - var(--grow) * 2.4); }
-  .scene-photo .shell { max-width: none; }
-  .scene-photo .zoom { position: absolute; inset: 0; margin: 0; }
-  .scene-photo .zoom-frame { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; transform: none; --rest-gap: calc(1 - var(--grow)); clip-path: inset(calc(var(--rest) * var(--rest-gap)) calc(20px * var(--rest-gap)) calc((28px + var(--browser-bar)) * var(--rest-gap)) round calc(34px * var(--rest-gap))); }
-  .scene-photo .zoom-photo { transform: translateY(calc((1 - var(--grow)) * 24%)); }
-  .scene-panel { position: absolute; inset: auto 12px calc(20px + var(--browser-bar)); max-width: none; padding: 18px 20px; border-radius: 26px; background: #ffffff; color: var(--color-ink); opacity: var(--panel); transform: translateY(calc((1 - var(--panel)) * 60px)); }
-  /* Enquanto está invisível, o texto fica fora da tela: ninguém toca em um link que não vê */
-  .scene-panel { pointer-events: auto; transform: translateY(calc((1 - var(--panel)) * 60px + (1 - clamp(0, var(--panel) * 1000, 1)) * var(--screen))); }
-  .scene-panel:focus-within { opacity: 1; transform: none; }
-  .scene-panel > p { margin-top: 0; }
-  .scene-hero figcaption { display: none; }
 }

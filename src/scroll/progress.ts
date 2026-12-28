@@ -19,11 +19,6 @@ export function endOfPageProgress(pageBottom: number, viewport: number): number 
   return clamp01(1 - (pageBottom - viewport) / (viewport * 0.2));
 }
 
-/** Quanto já foi percorrido de uma cena mais alta que a tela: 0 no começo, 1 quando o fim dela chega. */
-export function sceneProgress({ top, height }: { top: number; height: number }, viewport: number): number {
-  return clamp01(-top / Math.max(1, height - viewport));
-}
-
 /** Índice da última seção que já passou da linha de leitura, um pouco acima do meio da tela. */
 export function activeIndex(tops: readonly number[], viewport: number): number {
   return Math.max(
