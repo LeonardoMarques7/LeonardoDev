@@ -1,0 +1,87 @@
+<div class="m_app" data-layout="desktop" data-roomy="true" data-measure="temperature" data-tab="now" data-theme="light">
+  <canvas class="m_layer m_back" aria-hidden="true"></canvas>
+  <canvas class="m_layer m_front" tabindex="0" role="img" aria-label="Relógio de 24 horas. Toque, role, deslize ou use as setas para trocar a hora"></canvas>
+
+  <header class="m_top">
+    <strong class="m_brand">Meteora</strong>
+    <div class="m_bar">
+      <span class="m_bar-glow" aria-hidden="true"></span>
+      <nav class="m_dock" aria-label="Navegação">
+        <span class="m_dock-mark" aria-hidden="true"></span>
+        <a role="link" tabindex="0" data-tab="now" aria-current="page"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v2M4.93 4.93l1.41 1.41M20 12h2M19.07 4.93l-1.41 1.41M15.947 12.65a4 4 0 0 0-5.925-4.128M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"></path></svg><span>Agora</span></a><a role="link" tabindex="0" data-tab="activities"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0 M4 17l5 1l.75 -1.5 M15 21v-4l-4 -3l1 -6 M7 12v-3l5 -1l3 3l3 1"></path></svg><span>Atividades</span></a><a role="link" tabindex="0" data-tab="history"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"></path></svg><span>Histórico</span></a><a role="link" tabindex="0" data-tab="settings"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2zM12 9a3 3 0 1 0 0 6a3 3 0 0 0 0-6"></path></svg><span>Ajustes</span></a>
+      </nav>
+      <button type="button" class="m_place" data-action="city" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11M12 7.5a2.5 2.5 0 1 0 0 5a2.5 2.5 0 0 0 0-5"></path></svg><span class="m_place-name"><span data-text="city">Sorocaba</span><span data-text="uf">, SP</span></span></button>
+    </div>
+  </header>
+
+  <div class="m_center" data-show="data" role="status">
+    <img data-src="icon" alt="" width="84" height="84" src="@@overcast-day-rain.svg">
+    <p class="m_muted" data-text="measure">Temperatura</p>
+    <p class="m_value"><span data-text="value">33</span><span class="m_unit" data-text="unit">°</span></p>
+    <p class="m_moment" data-text="moment">Agora, 14h00</p>
+    <p class="m_muted m_detail" data-text="detail">Umidade de 52%</p>
+  </div>
+
+  <div class="m_measures" data-chips="measure" data-show="data" role="group" aria-label="Medida"><button type="button" data-value="temperature" aria-pressed="true"><span><span class="m_muted">Temperatura</span><b>32,9°</b></span><img src="@@thermometer.svg" alt="" width="64" height="64"></button><button type="button" data-value="humidity" aria-pressed="false"><span><span class="m_muted">Umidade</span><b>52%</b></span><img src="@@humidity.svg" alt="" width="64" height="64"></button><button type="button" data-value="rain" aria-pressed="false"><span><span class="m_muted">Chuva</span><b>84%</b></span><img src="@@raindrops.svg" alt="" width="64" height="64"></button><button type="button" data-value="wind" aria-pressed="false"><span><span class="m_muted">Vento</span><b>8,4&nbsp;km/h</b></span><img src="@@windsock.svg" alt="" width="64" height="64"></button></div>
+
+  <section class="m_side" data-show="now">
+    <h1 class="m_phrase" data-chips="hour" data-key="[{&quot;text&quot;:&quot;Chuva&quot;,&quot;clock&quot;:14,&quot;kind&quot;:&quot;rain&quot;,&quot;index&quot;:14},&quot; hoje, quase o dia todo&quot;,&quot;, até &quot;,{&quot;text&quot;:&quot;33°&quot;,&quot;clock&quot;:14,&quot;kind&quot;:&quot;heat&quot;,&quot;index&quot;:14},&quot; à tarde.&quot;]" data-long="false"><button type="button" data-value="14" data-kind="rain" aria-label="Chuva, ver 14h no relógio" aria-pressed="true">Chuva</button> hoje, quase o dia todo, até <button type="button" data-value="14" data-kind="heat" aria-label="33°, ver 14h no relógio" aria-pressed="true">33°</button> à tarde.</h1>
+    <div class="m_chips" data-chips="day" role="group" aria-label="Dia" data-key="Hoje|Amanhã|Ter 29|Qua 30|Qui 31|Sex 01|Sáb 02|Dom 03"><button type="button" data-value="0" aria-pressed="true">Hoje</button><button type="button" data-value="1" aria-pressed="false">Amanhã</button><button type="button" data-value="2" aria-pressed="false">Ter 29</button><button type="button" data-value="3" aria-pressed="false">Qua 30</button><button type="button" data-value="4" aria-pressed="false">Qui 31</button><button type="button" data-value="5" aria-pressed="false">Sex 01</button><button type="button" data-value="6" aria-pressed="false">Sáb 02</button><button type="button" data-value="7" aria-pressed="false">Dom 03</button></div>
+    <button type="button" class="m_ghost" data-action="now" data-show="away" hidden="">Voltar para agora</button>
+  </section>
+
+  <section class="m_activity" data-show="activities" hidden="">
+    <div class="m_activity-text" role="status">
+      <p data-text="activityMoment"></p>
+      <h1 data-text="activityTitle"></h1>
+      <p data-text="activityDetail"></p>
+      <p class="m_facts"><span>Sensação <b data-text="feels"></b></span><span>Umidade <b data-text="humidity"></b></span><span data-show="rainFact">Chuva <b data-text="rainChance"></b></span><span data-show="windFact">Vento <b data-text="wind"></b></span></p>
+      <p class="m_sr-only" data-text="activityGauges"></p>
+    </div>
+    <div class="m_activity-list" data-chips="activity" role="group" aria-label="Atividade e melhor horário"></div>
+    <div class="m_activity-day">
+      <div class="m_stepper" role="group" aria-label="Dia">
+        <button type="button" data-action="previousDay" aria-label="Dia anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6l6 6"></path></svg></button>
+        <b role="status"><span class="m_day-name" data-text="dayName"></span><span class="m_day-hour" data-text="activityMoment"></span></b>
+        <button type="button" data-action="nextDay" aria-label="Próximo dia"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"></path></svg></button>
+      </div>
+      <button type="button" class="m_back-now" data-action="now" data-show="away" hidden="">Voltar para agora</button>
+    </div>
+  </section>
+
+  <section class="m_side" data-show="history" hidden="">
+    <h1 data-text="historyTitle">Temperatura nos últimos 7 dias</h1>
+    <p class="m_average" data-show="hasHistory">Média de <b data-text="average"></b></p>
+    <p class="m_muted" data-text="spread"></p>
+    <div class="m_chips" data-chips="range" role="group" aria-label="Período"><button type="button" data-value="24h" aria-pressed="false">24 horas</button><button type="button" data-value="7d" aria-pressed="true">7 dias</button><button type="button" data-value="30d" aria-pressed="false">30 dias</button></div>
+    <button type="button" class="m_ghost" data-action="table" data-show="hasHistory" aria-haspopup="dialog">Ver registros</button>
+  </section>
+
+  <section class="m_settings" data-show="settings" hidden="">
+    <h1>Ajustes</h1>
+    <p class="m_muted" data-text="coordinates">Estação em -23,50, -47,45</p>
+    <div class="m_settings-grid">
+      <div><p class="m_muted m_field-label">Cidade</p><div class="m_row"><b class="m_city" data-text="place">Sorocaba, SP</b><button type="button" class="m_ghost" data-action="city" aria-haspopup="dialog">Trocar cidade</button></div></div>
+      <div><p class="m_muted m_field-label">Atualizar a tela a cada</p><div class="m_chips" data-chips="interval" role="group" aria-label="Atualizar a tela a cada"><button type="button" data-value="10" aria-pressed="false">10 s</button><button type="button" data-value="60" aria-pressed="false">1 min</button><button type="button" data-value="300" aria-pressed="false">5 min</button><button type="button" data-value="900" aria-pressed="true">15 min</button><button type="button" data-value="1800" aria-pressed="false">30 min</button></div></div>
+      <div><p class="m_muted m_field-label">Origem dos dados</p><div class="m_chips" data-chips="mode" role="group" aria-label="Origem dos dados"><button type="button" data-value="real" aria-pressed="true">Real (API)</button><button type="button" data-value="simulado" aria-pressed="false">Simulado</button></div></div>
+      <div><p class="m_muted m_field-label">Aparência</p><div class="m_chips" data-chips="theme" role="group" aria-label="Aparência"><button type="button" data-value="auto" aria-pressed="true">Automático</button><button type="button" data-value="claro" aria-pressed="false">Claro</button><button type="button" data-value="escuro" aria-pressed="false">Escuro</button></div></div>
+    </div>
+    <button type="button" class="m_primary" data-action="save">Salvar ajustes</button>
+  </section>
+
+  <div class="m_empty" data-show="empty" role="status" hidden="">
+    <h2 data-text="emptyTitle">Ainda não há dados desta cidade</h2>
+    <p class="m_muted" data-text="emptyDetail">Os dados aparecem aqui assim que o coletor gravar a primeira consulta.</p>
+    <button type="button" class="m_ghost" data-action="retry" data-show="canRetry">Tentar de novo</button>
+  </div>
+
+  <p class="m_credit m_muted" data-show="sourceCredit">Dados do tempo: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a><span data-show="moonCredit">. Lua: foto do Pexels, com a fase real de cada data.</span></p>
+  <p class="m_toast" role="status" hidden=""></p>
+
+  <dialog class="m_panel m_records" aria-label="Registros">
+    <div class="m_row m_spread"><h2>Registros</h2><button type="button" class="m_ghost" data-close="">Fechar</button></div>
+    <table><thead><tr><th scope="col">Quando</th><th scope="col">Temp. °C</th><th scope="col">Umidade %</th><th scope="col">Chuva mm</th><th scope="col">Vento km/h</th></tr></thead><tbody></tbody></table>
+    <div class="m_row m_end"><span class="m_muted" data-text="page"></span><button type="button" class="m_ghost" data-page="-1">Anterior</button><button type="button" class="m_ghost" data-page="1">Próxima</button></div>
+  </dialog>
+
+</div>

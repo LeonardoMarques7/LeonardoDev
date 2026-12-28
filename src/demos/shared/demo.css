@@ -1,0 +1,13 @@
+.demo { background: #ffffff; }
+.demo .demo-note { margin: 0; padding: 12px 18px; font-size: 14px; line-height: 20px; color: #53607a; background: #ffffff; border-top: 1px solid var(--bj, #d5dbe8); text-align: left; }
+.demo-screen { container-type: size; container-name: p; position: relative; overflow: hidden; height: clamp(540px, 62cqw, 660px); background: #ffffff; color: #0d1526; font-size: 16px; line-height: 1.5; letter-spacing: normal; font-weight: 400; text-align: left; isolation: isolate; }
+.demo-screen svg, .demo-screen img { max-width: none; }
+.demo-screen *, .demo-screen *::before, .demo-screen *::after { box-sizing: border-box; }
+.demo-screen :is(h1, h2, h3, h4, p, a, button, ul, li, label, input, nav, header, footer, section, small, b, i, em, strong, span, form) { all: revert; box-sizing: border-box; }
+.demo-screen a { color: inherit; text-decoration: none; }
+.demo-screen [hidden] { display: none !important; }
+.demo-scroll { position: absolute; inset: 0; overflow: hidden; }
+.demo[data-on] .demo-scroll { overflow-y: auto; }
+.demo-scroll:focus-visible { outline: 3px solid var(--ac); outline-offset: -3px; }
+.demo-overlay.demo-overlay { position: absolute; inset: 0; z-index: 30; pointer-events: none; background: transparent !important; min-height: 0 !important; height: auto !important; overflow: hidden !important; }
+.demo-overlay.demo-overlay.demo-overlay > :not([data-fab]) { pointer-events: auto; }
