@@ -8,6 +8,8 @@ async function openDemo(page: Page, id: string) {
   return demo;
 }
 
+test.skip(({ isMobile }) => isMobile, "No celular, os projetos aparecem em vídeo");
+
 test("Meteora: troca de aba", async ({ page }) => {
   const demo = await openDemo(page, "meteora");
   await expect(demo.locator("[data-text=moment]")).toContainText("h00");
@@ -17,11 +19,9 @@ test("Meteora: troca de aba", async ({ page }) => {
   await expect(demo.locator("[data-text=historyTitle]")).toContainText("nos últimos 7 dias");
 });
 
-test("NormaFlow: menu e perguntas abrem", async ({ page, isMobile }) => {
+test("NormaFlow: menu e perguntas abrem", async ({ page }) => {
   const demo = await openDemo(page, "normaflow");
-  // Na janela estreita do celular, a página usa o menu recolhido
-  if (isMobile) await demo.locator("[data-i=burger]").click();
-  await demo.locator(isMobile ? "[data-i=mmenu] [data-ir=pedido]" : "nav [data-ir=pedido]").first().click();
+  await demo.locator("nav [data-ir=pedido]").first().click();
   const question = demo.locator(".n_acc-head").first();
   await question.click();
   await expect(question).toHaveAttribute("aria-expanded", "true");

@@ -13,7 +13,7 @@ export interface Milestone {
   /** Data como aparece na página. */
   when: string;
   title: string;
-  /** Nome curto, para a linha do tempo do celular. */
+  /** Nome curto, para o menu do celular. */
   shortTitle?: string;
   text: string;
 }

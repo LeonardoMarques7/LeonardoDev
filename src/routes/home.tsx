@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { AboutSection } from "../components/AboutSection";
 import { ContactFooter } from "../components/ContactFooter";
 import { Hero } from "../components/Hero";
-import { MobileTabs } from "../components/MobileTabs";
+import { MobileMenu } from "../components/MobileMenu";
 import { OtherProjects } from "../components/OtherProjects";
 import { SiteNav } from "../components/SiteNav";
 import { Timeline } from "../components/Timeline";
@@ -58,7 +58,7 @@ export default function Home() {
         <AboutSection />
       </main>
       <ContactFooter />
-      <MobileTabs />
+      <MobileMenu />
     </div>
   );
 }
