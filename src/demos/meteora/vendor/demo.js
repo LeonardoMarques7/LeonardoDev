@@ -217,8 +217,9 @@ const mover = amount => { parar(); step(amount); };
 view.front.addEventListener("touchstart", event => { touch = [event.touches[0].clientX, event.touches[0].clientY]; }, { passive: true });
 view.front.addEventListener("touchmove", event => {
   if (!touch || !canScroll() || event.touches.length > 1) return;
+  const { clientX, clientY } = event.touches[0], delta = touch[0] - clientX;
+  if (Math.abs(delta) <= Math.abs(touch[1] - clientY)) return; // na vertical, quem rola é a página
   event.preventDefault();
-  const { clientX, clientY } = event.touches[0], dx = touch[0] - clientX, delta = dx;
   const amount = Math.trunc(delta / SWIPE_STEP);
   if (amount) { touch = [clientX, clientY]; mover(amount); }
 }, { passive: false });

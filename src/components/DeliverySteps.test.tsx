@@ -5,7 +5,7 @@ import { DELIVERY_STEPS } from "../content/work";
 import { DeliverySteps } from "./DeliverySteps";
 
 it("mostra a etapa escolhida e marca as anteriores como feitas", async () => {
-  render(<DeliverySteps steps={DELIVERY_STEPS} photo={null} />);
+  render(<DeliverySteps steps={DELIVERY_STEPS} />);
   const code = screen.getByRole("button", { name: "Código" });
   await userEvent.click(code);
   expect(code).toHaveAttribute("aria-pressed", "true");

@@ -29,25 +29,71 @@ test("as janelas só são baixadas quando a pessoa chega perto", async ({ page }
   await expect(page.locator("[data-demo=dormeaqui]")).toHaveAttribute("data-status", "waiting");
 });
 
-test("a foto do evento cresce com a rolagem", async ({ page }) => {
+test("a foto da abertura cresce com a rolagem", async ({ page, isMobile }) => {
   await page.goto("/");
-  const photo = page.locator(".zoom-frame");
-  const width = async () => (await photo.boundingBox())?.width ?? 0;
-  await page.evaluate(() => {
-    const top = (document.querySelector(".zoom-frame")?.getBoundingClientRect().top ?? 0) + window.scrollY;
-    window.scrollTo({ top: top - window.innerHeight * 0.9, behavior: "instant" });
-  });
+  const photo = page.locator("#inicio .zoom-frame");
+  // Fração visível: no celular o recorte em volta da foto some; no computador ela muda de escala
+  const size = () =>
+    photo.evaluate((element: HTMLElement) => {
+      const { clipPath } = getComputedStyle(element);
+      return clipPath === "none" ? element.getBoundingClientRect().width / element.offsetWidth : 1 - parseFloat(clipPath.replace("inset(", "").replace("calc(", "")) / 100;
+    });
   await page.waitForTimeout(200);
-  const before = await width();
-  await page.evaluate(() => window.scrollBy({ top: window.innerHeight * 0.85, behavior: "instant" }));
-  await expect.poll(width).toBeGreaterThan(before * 1.2);
+  const before = await size();
+  await page.evaluate((mobile) => window.scrollTo({ top: window.innerHeight * (mobile ? 1 : 0.7), behavior: "instant" }), isMobile);
+  await expect.poll(size).toBeGreaterThan(before + 0.2);
 });
 
-test("as etapas de uma entrega respondem ao clique", async ({ page }) => {
+test("no computador, as etapas de uma entrega respondem ao clique", async ({ page, isMobile }) => {
+  test.skip(isMobile, "No celular as etapas aparecem todas, em lista");
   await page.goto("/");
   await page.getByRole("button", { name: "Regressão" }).click();
   await expect(page.getByRole("heading", { name: "Eu comparo com a versão atual." })).toBeVisible();
   await expect(page.getByText("Eu entendo o problema.")).toBeHidden();
+});
+
+test.describe("navegação do celular", () => {
+  test.skip(({ isMobile }) => !isMobile, "Só existe no celular");
+
+  test("o menu leva a cada seção e marca onde a pessoa está", async ({ page }) => {
+    await page.goto("/");
+    const tabs = page.getByRole("navigation", { name: "Seções" });
+    for (const name of ["Projetos", "Trabalho", "Sobre", "Contato", "Início"]) {
+      await tabs.getByRole("link", { name }).tap();
+      await expect(tabs.locator("[aria-current]")).toHaveText(name);
+    }
+  });
+
+  test("a linha do tempo leva direto a cada item", async ({ page }) => {
+    await page.goto("/#linha");
+    const chips = page.getByRole("navigation", { name: "Linha do tempo" });
+    for (const [name, id] of [["LBN", "lbn"], ["ETEC", "etec"], ["NormaFlow", "normaflow"]] as const) {
+      await chips.getByRole("link", { name }).tap();
+      await expect(page.locator(`#${id} .entry-title`)).toBeInViewport();
+      await expect(chips.locator("[aria-current]")).toHaveText(name);
+    }
+  });
+
+  test("os links da abertura só recebem toque depois de aparecer", async ({ page }) => {
+    await page.goto("/");
+    const email = page.locator("#inicio").getByRole("link", { name: "Enviar e-mail" });
+    await expect(email).not.toBeInViewport();
+    await page.evaluate(() => window.scrollTo({ top: window.innerHeight * 1.25, behavior: "instant" }));
+    await expect(email).toBeInViewport();
+    await email.click({ trial: true });
+  });
+
+  test("os alvos de toque têm pelo menos 44 px", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    const small = await page.locator("a, button").evaluateAll((elements) =>
+      elements
+        .filter((element) => element instanceof HTMLElement && element.offsetParent && !element.closest(".demo-screen"))
+        .filter((element) => element.getBoundingClientRect().height < 44)
+        .map((element) => element.textContent),
+    );
+    expect(small).toEqual([]);
+  });
 });
 
 test("passa na checagem de acessibilidade", async ({ page }) => {
@@ -58,12 +104,13 @@ test("passa na checagem de acessibilidade", async ({ page }) => {
   expect(violations.map(({ id, nodes }) => ({ id, target: nodes.map((node) => node.target) }))).toEqual([]);
 });
 
-test("as fotos mantêm a proporção do recorte", async ({ page }) => {
+test("as fotos mantêm a proporção do recorte", async ({ page, isMobile }) => {
   await page.goto("/");
   const ratioOf = async (alt: RegExp) => {
     const box = await page.getByRole("img", { name: alt }).evaluate((element: HTMLImageElement) => [element.offsetWidth, element.offsetHeight]);
     return (box[0] ?? 0) / (box[1] ?? 1);
   };
-  expect(await ratioOf(/crachá do evento no pescoço/)).toBeCloseTo(4 / 5, 1);
-  expect(await ratioOf(/monitor cheio de código/)).toBeCloseTo(1, 1);
+  const expected = isMobile ? 4 / 5 : 3 / 2;
+  expect(await ratioOf(/monitor cheio de código/)).toBeCloseTo(expected, 1);
+  expect(await ratioOf(/crachá do Web Summit Rio/)).toBeCloseTo(expected, 1);
 });

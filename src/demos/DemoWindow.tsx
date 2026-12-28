@@ -24,7 +24,7 @@ function WindowBar({ address, href }: { address: string; href: string }) {
 
 /** Janela com a página real do projeto. O conteúdo só é baixado quando ela se aproxima da tela. */
 export function DemoWindow({ id }: { id: DemoId }) {
-  const { address, href, note, load } = DEMOS[id];
+  const { address, href, note, action, load } = DEMOS[id];
   const frame = useRef<HTMLDivElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const [status, setStatus] = useState<Status>("waiting");
@@ -68,12 +68,21 @@ export function DemoWindow({ id }: { id: DemoId }) {
   }, [id, load]);
 
   return (
-    <div className="@container flex h-full flex-col overflow-hidden rounded-card bg-white">
+    <div className="@container flex h-full flex-col overflow-hidden rounded-card border border-solid border-frame bg-white text-left">
       <WindowBar address={address} href={href} />
       <div ref={frame} className="demo relative flex flex-1 flex-col justify-center" data-demo={id} data-status={status}>
         <div ref={screen} className="demo-screen" hidden={status === "failed"} />
         {status === "failed" && <p className="px-[18px] py-16 text-center text-muted">A demonstração não carregou. Abra o projeto pelo endereço acima.</p>}
-        <p className="demo-note">{note}</p>
+        <p className="demo-note">
+          {note}
+          {action && (
+            <>
+              {" "}
+              <span className="hidden md:inline">Clique</span>
+              <span className="md:hidden">Toque</span> {action}
+            </>
+          )}
+        </p>
       </div>
     </div>
   );

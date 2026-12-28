@@ -7,6 +7,8 @@ interface DemoInfo {
   address: string;
   href: string;
   note: string;
+  /** Como usar a janela; antes dele vai "Clique" ou "Toque", conforme o aparelho. */
+  action?: string;
   /** Página, estilo e comportamento chegam em arquivos separados, só quando a janela se aproxima da tela. */
   load: () => Promise<DemoModule>;
 }
@@ -15,13 +17,15 @@ export const DEMOS: Record<DemoId, DemoInfo> = {
   meteora: {
     address: "meteora.normaflowapp.com.br",
     href: LINKS.meteora,
-    note: "Dados reais da estação de Sorocaba, registrados em 27/12/2026. Clique nas abas e arraste as horas.",
+    note: "Dados reais da estação de Sorocaba, registrados em 27/12/2026.",
+    action: "nas abas e arraste as horas.",
     load: () => import("./meteora/index"),
   },
   normaflow: {
     address: "pesquisa.normaflowapp.com.br",
     href: LINKS.normaflow,
-    note: "Página real, com as 130 respostas recebidas até 27/12/2026. Clique para rolar e abrir os itens.",
+    note: "Página real, com as 130 respostas recebidas até 27/12/2026.",
+    action: "para rolar e abrir os itens.",
     load: () => import("./normaflow/index"),
   },
   dormeaqui: {

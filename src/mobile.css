@@ -1,0 +1,94 @@
+/* Celular: o mesmo conteúdo do computador, em cenas de tela cheia e com navegação própria */
+@media (max-width: 760px) {
+  :root {
+    /* Altura estável da tela, e o espaço que a barra do navegador pode ocupar embaixo */
+    --screen: 100lvh;
+    --browser-bar: calc(100lvh - 100svh);
+    --tabs-space: calc(86px + var(--browser-bar));
+    --chips: 60px;
+  }
+  body { font-size: 17px; line-height: 26px; }
+  h1 { font-size: clamp(56px, 17vw, 66px); }
+  h2 { font-size: 42px; }
+  .label { font-size: 34px; line-height: 38px; }
+  .shell { padding-inline: 20px; }
+
+  /* Menu flutuante, ao alcance do polegar */
+  .tabs { position: fixed; z-index: 20; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 2px; max-width: 400px; margin-inline: auto; padding: 5px; border-radius: 32px; background: rgb(255 255 255 / .92); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: 0 1px 2px rgb(13 21 38 / .12), 0 10px 30px rgb(13 21 38 / .16); }
+  .tabs a { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; min-height: 50px; border-radius: 26px; color: #33405c; font-size: 14px; line-height: 20px; font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s; }
+  .tabs a[aria-current] { background: var(--color-brand); color: #ffffff; }
+
+  /* Linha do tempo deslizante, presa no topo enquanto os projetos passam */
+  .chips { position: sticky; top: 0; z-index: 6; height: var(--chips); margin: 0 -20px calc(var(--chips) * -1); background: var(--color-page); }
+  .chips::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; background: var(--color-brand); transform-origin: left; transform: scaleX(var(--q, 0)); }
+  .chips-strip { position: relative; display: flex; align-items: center; gap: 4px; height: 100%; padding-inline: 16px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .chips a { flex: none; display: flex; align-items: center; min-height: 44px; padding-inline: 14px; border-radius: 22px; color: var(--color-muted); font-size: 15px; font-weight: 600; text-decoration: none; transition: background-color .25s, color .25s; }
+  .chips a[aria-current] { background: var(--color-tint); color: var(--color-brand); }
+
+  .zoom { margin-block: 24px; text-align: left; }
+  .zoom figcaption { margin: 0; padding-top: 12px; }
+  .zoom-frame { aspect-ratio: 4 / 5; border-radius: 28px; }
+  [data-live] .zoom-frame { transform: scale(calc(.84 + var(--p) * .16)); }
+
+  .entry { text-align: left; padding-top: 76px; }
+  .entry::before { display: none; }
+  .entry-title { font-size: 42px; }
+  .entry-plain { padding-block: 28px; border-top: 1px solid var(--color-frame); scroll-margin-top: var(--chips); }
+  .entry-plain .entry-title { font-size: 30px; }
+
+  .window-zoom { margin-block: 24px; }
+  .window-zoom > * { height: 600px; border-radius: 28px; }
+  .window-zoom .demo { min-height: 0; }
+  .window-zoom .demo-screen { flex: 1; height: auto; min-height: 0; }
+  .window-zoom .demo-note { padding: 9px 16px 11px; font-size: 13px; line-height: 18px; }
+
+  .step-panel { position: relative; padding: 0 0 26px 34px; }
+  .step-panel::before { content: ""; position: absolute; left: 0; top: 7px; width: 15px; height: 15px; border-radius: 50%; background: var(--color-brand); }
+  .step-panel:not(:last-child)::after { content: ""; position: absolute; left: 6px; top: 22px; bottom: -7px; width: 3px; background: var(--color-brand); }
+
+  /* Cartões que passam para o lado, com o próximo aparecendo na borda */
+  .cards { display: flex; gap: 12px; margin: 20px -20px 0; padding: 0 20px 4px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; }
+  .cards > li { flex: 0 0 82%; padding: 22px 20px; border-radius: 26px; background: #ffffff; scroll-snap-align: start; }
+
+  .hero-links { gap: 6px; }
+  .hero-links a, .footer-links a { border-radius: 28px; background: var(--color-tint); color: #12296f; text-decoration: none; }
+  .hero-links a { min-height: 48px; padding-inline: clamp(11px, 3.8vw, 16px); font-size: 15px; }
+  .hero-links li:first-child a, .footer-links li:first-child a { background: var(--color-brand); color: #ffffff; }
+  .footer-links { display: grid; gap: 10px; }
+  .footer-links a { display: flex; justify-content: center; min-height: 56px; }
+}
+
+/*
+ * Cenas presas na tela. --q vai de 0 a 1 durante a cena:
+ * --grow é a foto ou a janela crescendo, --panel é o texto final aparecendo.
+ * Valem desde o primeiro desenho, antes do JavaScript, para a página não pular ao carregar.
+ */
+@media (max-width: 760px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .scene { --q: 0; padding: 0; margin-inline: -20px; }
+  .scene-hero { margin-inline: 0; }
+  .scene-stage { position: sticky; top: 0; height: var(--screen); overflow: hidden; }
+  .scene .rise { opacity: 1; transform: none; }
+
+  .scene-photo { height: calc(2.3 * var(--screen)); --rest: 36%; --top: 0px; --grow: clamp(0, var(--q) * 1.7, 1); --panel: clamp(0, (var(--q) - .6) * 7, 1); }
+  .scene-event { height: calc(3.2 * var(--screen)); --rest: 44%; --top: var(--chips); --grow: clamp(0, var(--q) * 2.6, 1); --panel: clamp(0, (var(--q) - .78) * 10, 1); --pan: clamp(0, (var(--q) - .36) * 2.6, 1); }
+  .scene-photo .scene-text { position: absolute; inset: 0 0 auto; padding: 84px 20px 0; opacity: calc(1 - var(--grow) * 2.4); }
+  .scene-hero .scene-text { z-index: 2; height: 100%; padding-top: 44px; opacity: 1; pointer-events: none; }
+  .scene-hero h1 { opacity: calc(1 - var(--grow) * 2.4); }
+  .scene-photo .shell { max-width: none; }
+  .scene-photo .zoom { position: absolute; inset: 0; margin: 0; }
+  .scene-photo .zoom-frame { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; transform: none; --rest-gap: calc(1 - var(--grow)); clip-path: inset(calc(var(--rest) * var(--rest-gap) + var(--top) * var(--grow)) calc(20px * var(--rest-gap)) calc((108px + var(--browser-bar)) * var(--rest-gap)) round calc(34px * var(--rest-gap))); }
+  .scene-photo .zoom-photo { transform: translateY(calc((1 - var(--grow)) * 24%)); }
+  .scene-event .zoom-photo { transform: none; object-position: calc(18% + var(--pan) * 44%) 50% !important; }
+  .scene-panel, .scene-event figcaption { position: absolute; inset: auto 12px var(--tabs-space); max-width: none; padding: 18px 20px; border-radius: 26px; background: #ffffff; color: var(--color-ink); opacity: var(--panel); transform: translateY(calc((1 - var(--panel)) * 60px)); }
+  /* Enquanto está invisível, o texto fica fora da tela: ninguém toca em um link que não vê */
+  .scene-panel { pointer-events: auto; transform: translateY(calc((1 - var(--panel)) * 60px + (1 - clamp(0, var(--panel) * 1000, 1)) * var(--screen))); }
+  .scene-panel:focus-within { opacity: 1; transform: none; }
+  .scene-panel > p { margin-top: 0; }
+  .scene-hero figcaption { display: none; }
+
+  /* O projeto sobe por cima do texto, como a folha de um aplicativo */
+  .scene-window { height: calc(2.05 * var(--screen)); --grow: clamp(0, var(--q) * 1.9, 1); }
+  .scene-window .scene-text { padding: 84px 20px 0; opacity: calc(1 - (var(--grow) - .45) * 2.4); transform-origin: 50% 0; transform: scale(calc(1 - var(--grow) * .06)); }
+  .scene-window .window-zoom { position: absolute; inset: var(--chips) 0 auto; height: calc(var(--screen) - var(--chips) - var(--tabs-space)); margin: 0; transform: translateY(calc((1 - var(--grow)) * max(348px, .46 * var(--screen)))); }
+  .scene-window .window-zoom > * { height: 100%; border-radius: 28px 28px 0 0; transform-origin: 50% 0; transform: scale(calc(.86 + var(--grow) * .14)); box-shadow: 0 -1px 0 var(--color-frame), 0 -14px 40px rgb(29 63 174 / .12); }
+}

@@ -6,11 +6,15 @@ export interface TextLink {
 export type DemoId = "meteora" | "normaflow" | "dormeaqui";
 
 export interface Milestone {
-  /** Mês no formato AAAA-MM, usado no atributo dateTime. */
+  /** Âncora do item na página. */
+  id: string;
+  /** Data no formato AAAA-MM ou AAAA, usada no atributo dateTime. */
   date: string;
-  month: string;
-  year: string;
+  /** Data como aparece na página. */
+  when: string;
   title: string;
+  /** Nome curto, para a linha do tempo do celular. */
+  shortTitle?: string;
   text: string;
 }
 
@@ -18,9 +22,8 @@ export interface ProjectEntry extends Milestone {
   kind: "project";
   stack?: string;
   links: readonly TextLink[];
-  /** Janela interativa; sem ela, o bloco fica só com texto. */
+  /** Janela interativa; sem ela, o item fica só com texto. */
   demo?: DemoId;
-  tone: "brand" | "mist" | "navy" | "sky";
 }
 
 export interface EventEntry extends Milestone {
@@ -28,7 +31,11 @@ export interface EventEntry extends Milestone {
   caption: string;
 }
 
-export type TimelineEntry = ProjectEntry | EventEntry;
+export interface StudyEntry extends Milestone {
+  kind: "study";
+}
+
+export type TimelineEntry = ProjectEntry | EventEntry | StudyEntry;
 
 export interface TextBlock {
   title: string;

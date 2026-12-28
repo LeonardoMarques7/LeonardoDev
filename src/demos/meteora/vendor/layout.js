@@ -4,12 +4,12 @@ const PHONE = { width: 390, height: 760 };
 const COMPACT = 630; // abaixo desta altura o celular dispensa a régua: deslizar o dedo e o texto do centro bastam
 
 /** Tela em pé usa o desenho de celular (vale também para tablet em pé). */
-export const isPhone = (width, height) => width < height * .9;
+export const isPhone = (width, height) => width < 480 || width < height * .9; // janela estreita também, mesmo quando é baixa
 
 /** Quanto ampliar ou reduzir a base para ela ocupar a janela. */
 export function screenScale(width, height) {
   if (!isPhone(width, height)) return Math.min(height / DESKTOP.height, width / DESKTOP.width);
-  return Math.min(width / PHONE.width, Math.max(1, height / PHONE.height));
+  return Math.min(width / PHONE.width, Math.max(height < 520 ? height / 520 : 1, height / PHONE.height));
 }
 
 function desktopLayout(w, h) {
@@ -69,4 +69,5 @@ function phoneStage(w, h) {
 }
 
 /** @param model { tab, measure }: no celular, cada aba distribui a altura de um jeito */
-export const screenLayout = (w, h, model) => (isPhone(w, h) ? phoneLayout(w, h, model) : desktopLayout(w, h));
+// Aqui as medidas já vêm divididas pela escala: o desenho de computador nunca fica mais estreito que a base dele
+export const screenLayout = (w, h, model) => (w < DESKTOP.width - 2 ? phoneLayout(w, h, model) : desktopLayout(w, h));

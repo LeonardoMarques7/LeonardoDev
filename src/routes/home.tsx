@@ -2,6 +2,7 @@ import { useRef } from "react";
 import { AboutSection } from "../components/AboutSection";
 import { ContactFooter } from "../components/ContactFooter";
 import { Hero } from "../components/Hero";
+import { MobileTabs } from "../components/MobileTabs";
 import { OtherProjects } from "../components/OtherProjects";
 import { SiteNav } from "../components/SiteNav";
 import { Timeline } from "../components/Timeline";
@@ -45,20 +46,19 @@ export default function Home() {
 
   return (
     <div ref={page} id="topo">
-      <a href="#linha" className="absolute left-4 top-2 z-10 -translate-y-20 rounded-full bg-navy px-5 py-2 font-semibold text-white focus:translate-y-0">
+      <a href="#linha" className="absolute left-4 top-2 z-30 min-h-11 inline-flex items-center -translate-y-20 rounded-full bg-brand-deep px-5 py-2 font-semibold text-white focus:translate-y-0">
         Ir para o conteúdo
       </a>
       <SiteNav />
       <main>
-        <div className="shell pb-14 pt-4">
-          <Hero />
-          <Timeline />
-        </div>
+        <Hero />
+        <Timeline />
         <OtherProjects />
         <WorkSection />
         <AboutSection />
       </main>
       <ContactFooter />
+      <MobileTabs />
     </div>
   );
 }

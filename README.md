@@ -2,7 +2,7 @@
 
 No ar em [leonardomdev.netlify.app](https://leonardomdev.netlify.app/).
 
-Uma página em português, com a minha linha do tempo e três janelas interativas com os projetos.
+Uma página em português, com a minha linha do tempo e três janelas interativas com os projetos. No celular, o mesmo conteúdo vira cenas de tela cheia, com menu próprio (`src/mobile.css`).
 
 ## Como rodar
 

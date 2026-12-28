@@ -9,7 +9,7 @@ const SECTIONS = [
 
 export function SiteNav() {
   return (
-    <header>
+    <header className="hidden md:block">
       <nav aria-label="Principal" className="shell flex flex-wrap items-center justify-between gap-x-6 py-4">
         <a href="#topo" className="text-link no-underline hover:underline">
           {PROFILE.name}
