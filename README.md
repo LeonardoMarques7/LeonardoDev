@@ -1,48 +1,49 @@
-# 💼 Portfólio - Leonardo Marques
+# Portfólio de Leonardo Marques
 
-Portfólio profissional desenvolvido para apresentar meus projetos como Desenvolvedor Web / Full Stack.
+No ar em [leonardomdev.netlify.app](https://leonardomdev.netlify.app/).
 
-🔗 Acesse online: [Site Online](https://leonardomdev.netlify.app/)
+Uma página em português, com a minha linha do tempo e três janelas interativas com os projetos. No celular, o mesmo conteúdo usa vídeos no lugar das janelas e um menu próprio (`src/mobile.css`).
 
----
+## Como rodar
 
-## 🚀 Sobre o Projeto
-
-Este portfólio foi desenvolvido com foco em:
-
-- Performance
-- Responsividade
-- Organização de componentes
-- Experiência do usuário (UX)
-- Código limpo e reutilizável
-
-O objetivo é apresentar aplicações reais desenvolvidas por mim, incluindo projetos full stack com autenticação, banco de dados e deploy em produção.
-
----
-
-## 🛠️ Tecnologias Utilizadas
-
-### Front-end
-- React.js
-- JavaScript (ES6+)
-- TailwindCSS
-- HTML5
-- CSS3
-
-### Conceitos Aplicados
-- Componentização
-- Estrutura modular
-- Responsividade (Mobile First)
-- Organização semântica
-- Boas práticas de UI
-
----
-
-## 📂 Estrutura do Projeto
+Precisa do Node 22.22 ou mais novo.
 
 ```bash
-src/
- ├── components/
-   ├── ui/
- ├── assets/
- └── App.jsx
+npm install
+npm run dev        # desenvolvimento
+npm run build      # gera o site estático em build/client
+npm run preview    # abre o que foi gerado
+```
+
+## Verificações
+
+```bash
+npm run lint
+npm run typecheck
+npm test                 # regras e componentes
+npm run build && npm run test:e2e   # navegador, computador e celular
+```
+
+Na primeira vez, instale o navegador dos testes com `npx playwright install chromium`, ou use o seu Chrome com `PLAYWRIGHT_CHROME=/caminho/do/chrome`.
+
+## Organização
+
+| Pasta | O que tem |
+| --- | --- |
+| `src/content` | Textos, links e datas. Para mudar o que o site diz, mexa só aqui |
+| `src/components` | Partes da página |
+| `src/scroll` | Movimento ligado à rolagem, com respeito a "reduzir movimento" |
+| `src/demos` | As janelas dos projetos, baixadas só quando a pessoa chega perto |
+| `src/images` | Fotos |
+
+## Sobre as janelas
+
+- **Meteora:** o código da tela do próprio site, com os dados de 27/12/2026. `vendor/` é a cópia desse código.
+- **NormaFlow:** a página da pesquisa, com as 130 respostas recebidas até 27/12/2026.
+- **DormeAqui:** a tela de busca do projeto, com os anúncios de exemplo do repositório.
+
+No celular, cada janela vira um vídeo da mesma página (`src/videos`), para o toque sempre rolar o portfólio. Se uma demonstração mudar, grave de novo com `scripts/record-demos.mjs`; as instruções estão no começo do arquivo.
+
+## Tecnologias
+
+React, TypeScript, React Router (página gerada no build), Tailwind CSS, Vite, Vitest e Playwright. Publicação na Netlify.

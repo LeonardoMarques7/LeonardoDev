@@ -1,0 +1,26 @@
+import { LINKS } from "./links";
+import type { DeliveryStep, TextBlock } from "./types";
+
+export const OTHER_PROJECTS = [
+  { name: "Corinthians Page", href: LINKS.corinthians, text: "a história do clube em uma linha do tempo, com React e Tailwind." },
+  { name: "WikiLo", href: LINKS.wikiloCode, text: "wikis para artistas independentes brasileiros, com React, Node.js e MongoDB." },
+] as const;
+
+export const DELIVERY_STEPS: readonly DeliveryStep[] = [
+  { label: "Pedido", title: "Eu entendo o problema.", text: "Recebo o requisito do meu líder e divido em sprints, com contexto e prazo." },
+  { label: "Banco", title: "Eu começo pelos dados.", text: "Modelo as tabelas e escrevo a migration de um jeito que possa rodar duas vezes sem estragar nada." },
+  { label: "Código", title: "Eu escrevo com teste.", text: "Uso agentes de IA para planejar, implementar e revisar mais rápido. A decisão técnica continua minha." },
+  { label: "Revisão", title: "Eu abro o pull request.", text: "O CI valida o que mudou, no mesmo ambiente da produção, e o código passa por revisão." },
+  { label: "Regressão", title: "Eu comparo com a versão atual.", text: "A versão nova roda em uma cópia fiel da produção. No fim sai um laudo: aprovado ou reprovado." },
+  { label: "Produção", title: "Eu decido o deploy.", text: "Só sobe com o laudo aprovado, e quem aperta o botão é uma pessoa." },
+];
+
+export const BEYOND_CODE: readonly TextBlock[] = [
+  { title: "Eu escuto", text: "Minha pesquisa com estudantes virou proposta na empresa onde trabalho. Agora sou eu quem ouve essa turma para desenhar o próximo passo." },
+  {
+    title: "Eu escrevo",
+    text: "“Problema pequeno não é problema menor, é problema que você já viu acontecer de perto e consegue resolver agora.”",
+    link: { label: "Ler no LinkedIn", href: LINKS.linkedin },
+  },
+  { title: "Eu apresento", text: "Em junho de 2026 representei a LBN no Web Summit Rio, mostrando os produtos para gente de várias áreas." },
+];
