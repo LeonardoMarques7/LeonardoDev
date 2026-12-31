@@ -22,6 +22,21 @@ test("não tem erro no console nem rolagem lateral", async ({ page, isMobile }) 
   expect(errors).toEqual([]);
 });
 
+test("abre sem erro mesmo com o comentário que o Netlify põe no head", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.route("/", async (route) => {
+    const response = await route.fetch();
+    const html = await response.text();
+    const changed = html.replace('<meta charSet="utf-8"/>', '$&\n<!-- This site is hosted on Netlify.\n     Netlify hosting facts for this site. -->');
+    expect(changed).not.toBe(html);
+    await route.fulfill({ response, body: changed });
+  });
+  await page.goto("/");
+  await expect(page.locator("[data-live]")).toBeAttached();
+  expect(errors).toEqual([]);
+});
+
 test("as janelas só são baixadas quando a pessoa chega perto", async ({ page, isMobile }) => {
   test.skip(isMobile, "No celular, os projetos aparecem em vídeo");
   await page.goto("/");
