@@ -5,7 +5,7 @@ const DEMOS = ["meteora", "normaflow", "dormeaqui"] as const;
 
 test("o HTML já chega com o conteúdo, antes do JavaScript", async ({ request }) => {
   const html = await (await request.get("/")).text();
-  for (const text of ["Leonardo Marques", "Meteora", "Web Summit Rio", "Do pedido à produção", "Vamos conversar."]) expect(html).toContain(text);
+  for (const text of ["Leonardo Marques", "Meteora", "Web Summit Rio", "Do pedido à produção", "Vou atrás antes do chamado", "Rota concluída", "Agora dá para ver no que foi gasto", "Vamos conversar."]) expect(html).toContain(text);
 });
 
 test("não tem erro no console nem rolagem lateral", async ({ page, isMobile }) => {
@@ -29,6 +29,31 @@ test("as janelas só são baixadas quando a pessoa chega perto", async ({ page, 
   await first.evaluate((element) => element.scrollIntoView({ behavior: "instant" }));
   await expect(first).toHaveAttribute("data-status", "ready");
   await expect(page.locator("[data-demo=dormeaqui]")).toHaveAttribute("data-status", "waiting");
+});
+
+test("as histórias da LBN avançam com a rolagem e ficam presas na tela", async ({ page }) => {
+  await page.goto("/");
+  const goTo = (id: string, progress: number) =>
+    page.locator(`[data-story=${id}]`).evaluate((track: HTMLElement, done) => {
+      window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY + (track.offsetHeight - window.innerHeight) * done, behavior: "instant" });
+    }, progress);
+
+  for (const [id, start, end] of [
+    ["telemetria", "Vou atrás antes do chamado", "Voltou ao normal"],
+    ["expedicao", "Penso em quem está na doca", "Rota concluída"],
+    ["fatura", "Aproximou, pagou", "Agora dá para ver no que foi gasto"],
+  ] as const) {
+    const story = page.locator(`[data-story=${id}]`);
+    const caption = (name: string) => story.locator(".story-captions > div").filter({ has: page.getByRole("heading", { name }) });
+    await goTo(id, 0.01);
+    await expect(caption(start)).toHaveCSS("opacity", "1");
+    await goTo(id, 0.99);
+    await expect(caption(end)).toHaveCSS("opacity", "1");
+    await expect(caption(start)).toHaveCSS("opacity", "0");
+    await expect(story.locator(".story-stage")).toBeInViewport({ ratio: 0.99 });
+  }
+  await expect(page.locator("[data-story=fatura]")).toContainText("Total R$ 8.090");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test("a foto da abertura cresce com a rolagem", async ({ page }) => {

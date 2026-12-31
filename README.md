@@ -33,6 +33,7 @@ Na primeira vez, instale o navegador dos testes com `npx playwright install chro
 | `src/content` | Textos, links e datas. Para mudar o que o site diz, mexa só aqui |
 | `src/components` | Partes da página |
 | `src/scroll` | Movimento ligado à rolagem, com respeito a "reduzir movimento" |
+| `src/stories` | As três histórias da LBN, contadas pela rolagem. Cada cena é desenhada a partir de um tempo em segundos, e tudo nela é inventado |
 | `src/demos` | As janelas dos projetos, baixadas só quando a pessoa chega perto |
 | `src/images` | Fotos |
 
