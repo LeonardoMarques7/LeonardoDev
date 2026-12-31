@@ -18,12 +18,30 @@ export interface Milestone {
   text: string;
 }
 
+/** Textos de uma cena da LBN, em src/stories. */
+export interface StoryText {
+  id: string;
+  /** Nome na barra da janela. */
+  label: string;
+  title: string;
+  text: string;
+  /** Legendas que acompanham a cena. */
+  steps: readonly string[];
+  /** O que a cena mostra, para quem usa leitor de tela. */
+  alt: string;
+  note: string;
+}
+
 export interface ProjectEntry extends Milestone {
   kind: "project";
   stack?: string;
   links: readonly TextLink[];
   /** Janela interativa; sem ela, o item fica só com texto. */
   demo?: DemoId;
+}
+
+export interface JobEntry extends Milestone {
+  kind: "job";
 }
 
 export interface EventEntry extends Milestone {
@@ -35,7 +53,7 @@ export interface StudyEntry extends Milestone {
   kind: "study";
 }
 
-export type TimelineEntry = ProjectEntry | EventEntry | StudyEntry;
+export type TimelineEntry = ProjectEntry | JobEntry | EventEntry | StudyEntry;
 
 export interface TextBlock {
   title: string;

@@ -33,6 +33,7 @@ Na primeira vez, instale o navegador dos testes com `npx playwright install chro
 | `src/content` | Textos, links e datas. Para mudar o que o site diz, mexa só aqui |
 | `src/components` | Partes da página |
 | `src/scroll` | Movimento ligado à rolagem, com respeito a "reduzir movimento" |
+| `src/stories` | As três cenas da LBN, que tocam sozinhas. Cada uma é desenhada a partir de um tempo em segundos, e tudo nela é inventado |
 | `src/demos` | As janelas dos projetos, baixadas só quando a pessoa chega perto |
 | `src/images` | Fotos |
 
@@ -42,7 +43,7 @@ Na primeira vez, instale o navegador dos testes com `npx playwright install chro
 - **NormaFlow:** a página da pesquisa, com as 130 respostas recebidas até 27/12/2026.
 - **DormeAqui:** a tela de busca do projeto, com os anúncios de exemplo do repositório.
 
-No celular, cada janela vira um vídeo da mesma página (`src/videos`), para o toque sempre rolar o portfólio. Se uma demonstração mudar, grave de novo com `scripts/record-demos.mjs`; as instruções estão no começo do arquivo.
+No celular, cada janela e cada cena da LBN vira um vídeo (`src/videos`), para o toque sempre rolar o portfólio. Se uma demonstração ou uma cena mudar, grave de novo com `scripts/record-demos.mjs`; as instruções estão no começo do arquivo.
 
 ## Tecnologias
 

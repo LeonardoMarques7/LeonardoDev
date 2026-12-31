@@ -1,8 +1,17 @@
 import { LINKS } from "./links";
 import type { TimelineEntry } from "./types";
 
-// Do mais novo para o mais antigo
+// Primeiro o trabalho atual; depois, do mais novo para o mais antigo
 export const TIMELINE: readonly TimelineEntry[] = [
+  {
+    kind: "job",
+    id: "lbn",
+    date: "2026-05",
+    when: "desde mai 2026",
+    title: "LBN Sistemas",
+    shortTitle: "LBN",
+    text: "Entrei pelo suporte, ouvindo quem usa o sistema. Hoje faço estágio como Engenheiro de Software e continuo começando por aí.",
+  },
   {
     kind: "project",
     id: "meteora",
@@ -37,16 +46,6 @@ export const TIMELINE: readonly TimelineEntry[] = [
     shortTitle: "Web Summit",
     text: "Minha primeira viagem a trabalho. Senti aquele frio na barriga e passei os dias falando dos nossos produtos com gente que eu nunca tinha visto.",
     caption: "Nós quatro no evento, eu à direita. Fiquei nervoso, nem tudo saiu perfeito, e cada conversa me ensinou alguma coisa.",
-  },
-  {
-    kind: "project",
-    id: "lbn",
-    date: "2026-05",
-    when: "mai 2026",
-    title: "LBN Sistemas",
-    shortTitle: "LBN",
-    text: "Comecei como Engenheiro de Software (estágio). Tirei do papel o contrato de sublocação. Agora cuido da telemetria: a tela que mostra uma máquina em apuros antes de alguém reclamar.",
-    links: [],
   },
   {
     kind: "project",

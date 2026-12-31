@@ -3,6 +3,9 @@ import type { TimelineEntry } from "../content/types";
 import { DemoVideo } from "../demos/DemoVideo";
 import { DemoWindow } from "../demos/DemoWindow";
 import team from "../images/web-summit-team.webp";
+import { InvoiceStory } from "../stories/invoice/InvoiceStory";
+import { RouteStory } from "../stories/route/RouteStory";
+import { TelemetryStory } from "../stories/telemetry/TelemetryStory";
 import { EntryText } from "./EntryText";
 import { ZoomPhoto } from "./ZoomPhoto";
 
@@ -19,6 +22,16 @@ function TimelineItem({ entry }: { entry: TimelineEntry }) {
           height={1280}
           focus="50% 78%"
         />
+      </li>
+    );
+  }
+  if (entry.kind === "job") {
+    return (
+      <li id={entry.id} className="entry">
+        <EntryText entry={entry} />
+        <TelemetryStory />
+        <RouteStory />
+        <InvoiceStory />
       </li>
     );
   }

@@ -9,14 +9,14 @@ export const OTHER_PROJECTS = [
 export const DELIVERY_STEPS: readonly DeliveryStep[] = [
   { label: "Pedido", title: "Eu entendo o problema.", text: "Recebo o requisito do meu líder e divido em sprints, com contexto e prazo." },
   { label: "Banco", title: "Eu começo pelos dados.", text: "Modelo as tabelas e escrevo a migration de um jeito que possa rodar duas vezes sem estragar nada." },
-  { label: "Código", title: "Eu escrevo com teste.", text: "Uso agentes de IA para planejar, implementar e revisar mais rápido. A decisão técnica continua minha." },
-  { label: "Revisão", title: "Eu abro o pull request.", text: "O CI valida o que mudou, no mesmo ambiente da produção, e o código passa por revisão." },
+  { label: "Código", title: "Eu escrevo com teste.", text: "A IA me ajuda a planejar, escrever e revisar mais rápido. Eu leio o código, confiro os testes e decido o que entra." },
+  { label: "Revisão", title: "Eu abro o pull request.", text: "Hoje, o CI confere o que mudou em um ambiente igual ao da produção, e o código passa por revisão antes de entrar." },
   { label: "Regressão", title: "Eu comparo com a versão atual.", text: "A versão nova roda em uma cópia fiel da produção. No fim sai um laudo: aprovado ou reprovado." },
-  { label: "Produção", title: "Eu decido o deploy.", text: "Só sobe com o laudo aprovado, e quem aperta o botão é uma pessoa." },
+  { label: "Produção", title: "Eu preparo o deploy.", text: "Deixo prontos o roteiro e o caminho de volta. Quem autoriza a publicação é uma pessoa." },
 ];
 
 export const BEYOND_CODE: readonly TextBlock[] = [
-  { title: "Eu escuto", text: "Minha pesquisa com estudantes virou proposta na empresa onde trabalho. Agora sou eu quem ouve essa turma para desenhar o próximo passo." },
+  { title: "Eu escuto", text: "Minha pesquisa com estudantes virou proposta na empresa onde trabalho. Hoje ela está em pausa, mas o hábito de ouvir antes de programar ficou." },
   {
     title: "Eu escrevo",
     text: "“Problema pequeno não é problema menor, é problema que você já viu acontecer de perto e consegue resolver agora.”",

@@ -30,7 +30,7 @@ export const ABOUT_BLOCKS: readonly TextBlock[] = [
   },
   {
     title: "O que eu faço melhor",
-    text: "Meu foco é o backend: regras de negócio, banco de dados e APIs. Também faço a tela, porque é nela que a pessoa percebe se funcionou.",
+    text: "Meu foco é o backend: regras de negócio, banco de dados e APIs. A infraestrutura é a minha segunda força, do Docker ao CI. Também faço a tela, porque é nela que a pessoa percebe se funcionou.",
   },
 ];
 
@@ -38,5 +38,5 @@ export const SKILLS: readonly TextBlock[] = [
   { title: "Backend", text: "Node.js, Java com Spring Boot, PHP" },
   { title: "Banco", text: "PostgreSQL, MySQL, MongoDB" },
   { title: "Frontend", text: "React, TypeScript, Tailwind" },
-  { title: "Entrega", text: "Docker, GitHub Actions, testes de regressão" },
+  { title: "Infra e entrega", text: "Docker, GitHub Actions, testes de regressão" },
 ];

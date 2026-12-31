@@ -5,6 +5,7 @@ import portraitUrl from "./images/portrait.webp";
 import "@fontsource-variable/instrument-sans/wght.css";
 import "./app.css";
 import "./mobile.css";
+import "./stories/stories.css";
 
 export function links() {
   return [
