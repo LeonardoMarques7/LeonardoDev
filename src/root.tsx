@@ -15,6 +15,10 @@ export function links() {
   ];
 }
 
+// O Netlify põe um comentário e quebras de linha no <head> do que publica. O React não espera
+// esses nós e redesenharia a página inteira, então eles saem antes de ele assumir.
+const CLEAN_HEAD = "for(const n of [...document.head.childNodes])if(n.nodeType!==1)n.remove()";
+
 export function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR">
@@ -24,6 +28,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="theme-color" content="#f5f8fe" />
         <Meta />
         <Links />
+        <script dangerouslySetInnerHTML={{ __html: CLEAN_HEAD }} />
       </head>
       <body>
         {children}
