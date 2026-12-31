@@ -1,23 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { captionOpacity, ease, formatAmount, trackProgress } from "./timing";
+import { ease, formatAmount, sceneOpacity, stepAt } from "./timing";
 
-describe("tempo das histórias", () => {
-  it("vai do começo ao fim do trilho sem passar dos limites", () => {
-    expect(trackProgress(300, 3000, 1000)).toBe(0);
-    expect(trackProgress(-1000, 3000, 1000)).toBe(0.5);
-    expect(trackProgress(-5000, 3000, 1000)).toBe(1);
-  });
-
+describe("tempo das cenas", () => {
   it("suaviza entre 0 e 1", () => {
     expect([ease(1, 3, 0), ease(1, 3, 2), ease(1, 3, 9)]).toEqual([0, 0.5, 1]);
   });
 
-  it("nunca mostra duas legendas ao mesmo tempo", () => {
-    for (let moment = 0; moment <= 3; moment += 0.05) {
-      const shown = [0, 1, 2, 3].filter((index) => captionOpacity(index, moment) > 0);
-      expect(shown.length).toBeLessThanOrEqual(1);
-    }
-    expect(captionOpacity(3, 3)).toBe(1);
+  it("a legenda acompanha o momento da cena", () => {
+    expect([0, 2.3, 2.4, 9].map((time) => stepAt([0, 2.4, 6.8], time))).toEqual([0, 0, 1, 2]);
+  });
+
+  it("a cena some no fim e volta no começo", () => {
+    expect([0, 0.4, 5, 10].map((clock) => sceneOpacity(clock, 10))).toEqual([0, 1, 1, 0]);
   });
 
   it("escreve valores em português", () => {

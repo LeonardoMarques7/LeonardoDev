@@ -1,4 +1,6 @@
 import { INVOICE_STORY } from "../../content/operation";
+import poster from "../../videos/fatura.webp";
+import video from "../../videos/fatura.mp4";
 import { Icon, SideMenu } from "../Icon";
 import { Story, type StageProps } from "../Story";
 import { boxStyle, ease, formatAmount, mix, mixBox, type Box } from "../timing";
@@ -79,24 +81,8 @@ export function InvoiceStage({ time, phone }: StageProps) {
 
 export function InvoiceStory() {
   return (
-    <Story
-      content={INVOICE_STORY}
-      duration={30}
-      screens={7.2}
-      captionTimes={[
-        [4.4, 5.4],
-        [8.1, 9.1],
-        [16.2, 17.2],
-        [26.4, 27.4],
-      ]}
-      chapters={[
-        [0, 8],
-        [8, 16.2],
-        [16.2, 28.2],
-      ]}
-      stills={[7.2, 15, 29.5]}
-    >
-      {({ time, phone }) => <InvoiceStage time={time} phone={phone} />}
+    <Story content={INVOICE_STORY} duration={30} pace={0.9} stepTimes={[0, 4.6, 8.4, 16.4, 26.4]} video={{ src: video, poster }}>
+      {(stage) => <InvoiceStage {...stage} />}
     </Story>
   );
 }

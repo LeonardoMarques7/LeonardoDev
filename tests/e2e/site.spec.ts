@@ -5,7 +5,7 @@ const DEMOS = ["meteora", "normaflow", "dormeaqui"] as const;
 
 test("o HTML já chega com o conteúdo, antes do JavaScript", async ({ request }) => {
   const html = await (await request.get("/")).text();
-  for (const text of ["Leonardo Marques", "Meteora", "Web Summit Rio", "Do pedido à produção", "Vou atrás antes do chamado", "Rota concluída", "Agora dá para ver no que foi gasto", "Vamos conversar."]) expect(html).toContain(text);
+  for (const text of ["Leonardo Marques", "Meteora", "Web Summit Rio", "Do pedido à produção", "Vou atrás antes do chamado", "Penso em quem está na doca", "Agora dá para ver no que foi gasto", "Vamos conversar."]) expect(html).toContain(text);
 });
 
 test("não tem erro no console nem rolagem lateral", async ({ page, isMobile }) => {
@@ -31,29 +31,30 @@ test("as janelas só são baixadas quando a pessoa chega perto", async ({ page, 
   await expect(page.locator("[data-demo=dormeaqui]")).toHaveAttribute("data-status", "waiting");
 });
 
-test("as histórias da LBN avançam com a rolagem e ficam presas na tela", async ({ page }) => {
+test("no computador, as cenas da LBN tocam sozinhas, sem rolar, e dá para pausar", async ({ page, isMobile }) => {
+  test.skip(isMobile, "No celular, as cenas aparecem em vídeo");
   await page.goto("/");
-  const goTo = (id: string, progress: number) =>
-    page.locator(`[data-story=${id}]`).evaluate((track: HTMLElement, done) => {
-      window.scrollTo({ top: track.getBoundingClientRect().top + window.scrollY + (track.offsetHeight - window.innerHeight) * done, behavior: "instant" });
-    }, progress);
+  const screen = page.locator("[data-story=telemetria]");
+  await screen.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+  await expect(screen).toContainText("1 para olhar", { timeout: 9000 });
 
-  for (const [id, start, end] of [
-    ["telemetria", "Vou atrás antes do chamado", "Voltou ao normal"],
-    ["expedicao", "Penso em quem está na doca", "Rota concluída"],
-    ["fatura", "Aproximou, pagou", "Agora dá para ver no que foi gasto"],
-  ] as const) {
-    const story = page.locator(`[data-story=${id}]`);
-    const caption = (name: string) => story.locator(".story-captions > div").filter({ has: page.getByRole("heading", { name }) });
-    await goTo(id, 0.01);
-    await expect(caption(start)).toHaveCSS("opacity", "1");
-    await goTo(id, 0.99);
-    await expect(caption(end)).toHaveCSS("opacity", "1");
-    await expect(caption(start)).toHaveCSS("opacity", "0");
-    await expect(story.locator(".story-stage")).toBeInViewport({ ratio: 0.99 });
+  const pause = page.getByRole("button", { name: "Pausar animação" });
+  await pause.click();
+  await expect(pause).toBeHidden();
+  const stopped = await screen.innerHTML();
+  await page.waitForTimeout(400);
+  expect(await screen.innerHTML()).toBe(stopped);
+});
+
+test("no celular, as cenas da LBN tocam em vídeo", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "No computador, as cenas são desenhadas na página");
+  await page.goto("/");
+  for (const id of ["telemetria", "expedicao", "fatura"]) {
+    const scene = page.locator(`[data-video=${id}]`);
+    await scene.evaluate((element) => element.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect.poll(() => scene.locator("video").evaluate((video: HTMLVideoElement) => video.currentTime)).toBeGreaterThan(0.3);
+    await expect(page.locator(`[data-story=${id}]`)).toBeHidden();
   }
-  await expect(page.locator("[data-story=fatura]")).toContainText("Total R$ 8.090");
-  expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
 
 test("a foto da abertura cresce com a rolagem", async ({ page }) => {

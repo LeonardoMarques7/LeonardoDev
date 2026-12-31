@@ -2,20 +2,15 @@
 @import "@fontsource/sora/latin-600.css";
 @import "@fontsource/sora/latin-700.css";
 
-/* História: o painel fica preso na tela enquanto o trilho passa */
-.story { height: calc(var(--screens) * 100svh); margin-inline: calc(50% - 50vw); }
-.story-panel { position: sticky; top: 0; height: 100svh; overflow: hidden; padding-top: 38px; text-align: center; }
-.story-topic { font-size: 17px; line-height: 24px; font-weight: 600; color: var(--color-brand); }
-.story-captions { position: relative; height: 110px; }
-.story-captions > div { position: absolute; inset: 0; }
-.story-captions h3 { margin: 4px 0 8px; font-size: clamp(38px, 4.4vw, 56px); line-height: 62px; letter-spacing: -.045em; }
-.story-captions p { font-size: 19px; line-height: 28px; }
-.story-frame { margin: 24px auto 0; }
-.story-stage { position: relative; overflow: hidden; border-radius: 22px; background: #e4e4de; box-shadow: 0 0 0 1px #d9e2f5, 0 24px 50px -28px rgb(20 40 100 / .35); transform-origin: 0 0; text-align: left; text-wrap: wrap; }
-.story-foot { display: flex; justify-content: center; align-items: center; gap: 22px; height: 44px; font-size: 15px; color: var(--color-muted); }
-.story-chapters { display: flex; gap: 6px; }
-.story-chapters i { width: 26px; height: 4px; border-radius: 2px; background: #cfd9ee; overflow: hidden; }
-.story-chapters i::before { content: ""; display: block; height: 100%; background: #1d4fd7; transform-origin: 0 0; transform: scaleX(var(--done)); }
+/* Cena: palco de tamanho fixo, escalado para caber na janela */
+.story { margin-top: 56px; }
+.story + .story { margin-top: 104px; }
+.story-title { font-size: clamp(34px, 4vw, 52px); line-height: 1.1; letter-spacing: -.045em; }
+.story-frame { position: relative; overflow: hidden; background: #e4e4de; }
+.story-stage { position: absolute; left: 0; top: 0; overflow: hidden; transform-origin: 0 0; text-wrap: wrap; }
+.story-steps { flex: 1; display: grid; font-size: 17px; line-height: 24px; font-weight: 600; }
+.story-steps p { grid-area: 1 / 1; align-self: center; opacity: 0; transition: opacity .3s; }
+.story-steps p[data-active="true"] { opacity: 1; }
 
 /* Peças comuns às telas */
 .ui { position: absolute; inset: 0; font: 400 13px/18px Sora, sans-serif; font-variant-numeric: tabular-nums; color: #1c1c1c; }
@@ -219,15 +214,10 @@
 .contract-signed[data-shown] { opacity: 1; }
 
 @media (max-width: 760px) {
-  .story { height: calc(var(--screens) * 88svh); }
-  .story-panel { padding-top: 70px; text-align: left; }
-  .story-topic { padding-inline: 20px; font-size: 16px; }
-  .story-captions { height: 139px; margin-inline: 20px; }
-  .story-captions h3 { margin: 3px 0 7px; font-size: clamp(31px, 9.4vw, 37px); line-height: 40px; }
-  .story-captions p { font-size: 17px; line-height: 25px; }
-  .story-frame { margin-top: 16px; }
-  .story-stage { border-radius: 26px; }
-  .story-foot { flex-direction: column; gap: 7px; height: 52px; font-size: 13.5px; line-height: 20px; }
+  .story { margin-top: 44px; }
+  .story + .story { margin-top: 72px; }
+  .story-title { font-size: 32px; line-height: 36px; }
+  .story-steps { min-height: 48px; padding: 12px 16px 0; }
 
   .ui-page { margin: 8px; min-height: 494px; padding: 12px; border-radius: 20px; }
   .ui-title > b { font-size: 19px; }

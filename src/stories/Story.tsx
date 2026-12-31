@@ -1,76 +1,134 @@
-import type { CSSProperties, ReactNode } from "react";
-import type { StoryCaption, StoryText } from "../content/types";
-import { captionOpacity, clamp01, ease } from "./timing";
-import { useStory } from "./useStory";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import type { StoryText } from "../content/types";
+import { PlayButton } from "../demos/PlayButton";
+import { VideoCard } from "../demos/VideoCard";
+import { FIRST_MOMENT, playWhileVisible, SceneClock } from "./playback";
+import { sceneOpacity, stepAt } from "./timing";
 
 export interface StageProps {
-  /** Momento da história, em segundos. */
+  /** Momento da cena, em segundos. */
   time: number;
-  /** Desenho em pé, para o celular. */
+  /** Desenho em pé, usado para gravar o vídeo do celular. */
   phone: boolean;
 }
 
 interface StoryProps {
   content: StoryText;
-  /** Duração em segundos. */
+  /** Duração da cena, em segundos. */
   duration: number;
-  /** Altura do trilho em telas: quanto maior, mais devagar a história passa. */
-  screens: number;
-  /** Quando cada legenda, da segunda em diante, começa e termina de entrar. */
-  captionTimes: readonly (readonly [start: number, end: number])[];
-  /** Começo e fim de cada traço de andamento. */
-  chapters: readonly (readonly [start: number, end: number])[];
-  /** Quadros parados de quem prefere menos movimento, em ordem. */
-  stills: readonly number[];
-  children: (stage: StageProps & { visible: boolean; calm: boolean }) => ReactNode;
+  /** Velocidade: abaixo de 1, a cena passa mais devagar. */
+  pace: number;
+  /** Momento em que cada legenda começa. */
+  stepTimes: readonly number[];
+  video: { src: string; poster: string };
+  children: (stage: StageProps) => ReactNode;
 }
 
-const STAGE = {
-  desktop: { width: 1112, height: 600, around: 248, side: 48, maxScale: 1.3 },
-  phone: { width: 350, height: 510, around: 305, side: 40, maxScale: 1.2 },
+const STAGE = { desktop: { width: 1112, height: 600 }, phone: { width: 350, height: 510 } };
+/** Pausa no fim, antes de recomeçar. */
+const REST = 2.2;
+
+const PHONE_QUERY = "(max-width: 760px)";
+const watchPhone = (notify: () => void) => {
+  const media = matchMedia(PHONE_QUERY);
+  media.addEventListener("change", notify);
+  return () => media.removeEventListener("change", notify);
 };
 
-function Caption({ caption, index, moment, phone, calm }: { caption: StoryCaption; index: number; moment: number; phone: boolean; calm: boolean }) {
-  const shift = calm ? 0 : (index - moment) * (phone ? 16 : 24);
+/** Janela sem endereço: as cenas não são um site que dá para abrir. */
+function SceneBar({ label }: { label: string }) {
   return (
-    <div style={{ opacity: captionOpacity(index, moment), transform: `translateY(${shift.toFixed(1)}px)` }}>
-      <h3>{caption.title}</h3>
-      <p>{caption.text}</p>
+    <p className="flex min-h-11 items-center gap-[7px] border-0 border-b border-solid border-frame bg-white px-3.5 text-sm/5 text-[#3b4660]">
+      {[0, 1, 2].map((dot) => (
+        <span key={dot} aria-hidden="true" className="size-2.5 flex-none rounded-full bg-[#cfd6e4]" />
+      ))}
+      <span className="ml-2">{label}</span>
+    </p>
+  );
+}
+
+function Steps({ steps, active }: { steps: readonly string[]; active: number }) {
+  return (
+    <div className="story-steps">
+      {steps.map((step, index) => (
+        <p key={step} data-active={index === active}>
+          {step}
+        </p>
+      ))}
     </div>
   );
 }
 
-/** Uma história presa na tela, contada pela rolagem: legendas em cima, a cena no meio, o andamento embaixo. */
-export function Story({ content, duration, screens, captionTimes, chapters, stills, children }: StoryProps) {
-  const { track, panel, progress, visible, size, phone, calm } = useStory();
-  const still = stills[Math.min(stills.length - 1, Math.floor(progress * stills.length))] ?? 0;
-  const time = calm ? still : progress * duration;
-  const moment = captionTimes.reduce((sum, [start, end]) => sum + ease(start, end, time), 0);
+/** Uma cena da LBN no mesmo formato dos projetos: janela que toca sozinha no computador e vídeo no celular. */
+export function Story({ content, duration, pace, stepTimes, video, children }: StoryProps) {
+  const { id, label, title, text, steps, alt, note } = content;
+  const total = duration / pace + REST;
+  const frame = useRef<HTMLDivElement>(null);
+  const player = useRef<SceneClock>(null);
+  const [clock, setClock] = useState(FIRST_MOMENT);
+  const [playing, setPlaying] = useState(false);
+  const [width, setWidth] = useState(1080);
+  const phone = useSyncExternalStore(watchPhone, () => matchMedia(PHONE_QUERY).matches, () => false);
+
+  const momentAt = (seconds: number) => Math.min(duration, seconds * pace);
+  const time = momentAt(clock);
   const stage = phone ? STAGE.phone : STAGE.desktop;
-  const scale = Math.max(0.3, Math.min(stage.maxScale, (size.width - stage.side) / stage.width, (size.height - stage.around) / stage.height));
+
+  useEffect(() => {
+    const element = frame.current;
+    if (!element) return;
+    const scene = new SceneClock(total, (now, running) => {
+      setClock(now);
+      setPlaying(running);
+    });
+    player.current = scene;
+    const release = playWhileVisible(element, scene, 0.5);
+    const observer = new ResizeObserver(() => setWidth(element.offsetWidth || 1080));
+    observer.observe(element);
+    return () => {
+      release();
+      observer.disconnect();
+      scene.pause();
+    };
+  }, [total]);
+
+  const toggle = () => {
+    if (player.current?.paused) void player.current.play();
+    else player.current?.pause();
+  };
 
   return (
-    <div ref={track} className="story" data-story={content.id} style={{ "--screens": screens } as CSSProperties}>
-      <div ref={panel} className="story-panel">
-        <p className="story-topic">{content.topic}</p>
-        <div className="story-captions">
-          {content.captions.map((caption, index) => (
-            <Caption key={caption.title} caption={caption} index={index} moment={moment} phone={phone} calm={calm} />
-          ))}
+    <div className="story">
+      <div data-progress="short">
+        <div className="rise">
+          <h3 className="story-title">{title}</h3>
+          <p className="mt-2.5 max-w-[600px] md:mx-auto">{text}</p>
         </div>
-        <div className="story-frame" style={{ width: stage.width * scale, height: stage.height * scale }}>
-          <div className="story-stage" role="img" aria-label={content.alt} style={{ width: stage.width, height: stage.height, transform: `scale(${scale.toFixed(4)})` }}>
-            {children({ time, phone, visible, calm })}
+      </div>
+      <div data-progress="long" className="window-zoom">
+        <div className="hidden md:block overflow-hidden rounded-card border border-solid border-frame bg-white text-left">
+          <SceneBar label={label} />
+          <div ref={frame} className="story-frame" data-story={id} style={{ aspectRatio: `${stage.width} / ${stage.height}` }}>
+            <div className="story-stage" role="img" aria-label={alt} style={{ width: stage.width, height: stage.height, transform: `scale(${(width / stage.width).toFixed(4)})`, opacity: sceneOpacity(clock, total) }}>
+              {children({ time, phone })}
+            </div>
+          </div>
+          <div className="flex items-center gap-5 py-2 pl-[18px] pr-2">
+            <Steps steps={steps} active={stepAt(stepTimes, time)} />
+            <p className="flex-none text-sm/5 text-muted">{note}</p>
+            <PlayButton playing={playing} subject="animação" onClick={toggle} />
           </div>
         </div>
-        <div className="story-foot">
-          <span className="story-chapters" aria-hidden="true">
-            {chapters.map(([start, end]) => (
-              <i key={start} style={{ "--done": clamp01((time - start) / (end - start)).toFixed(3) } as CSSProperties} />
-            ))}
-          </span>
-          <span>{content.note}</span>
-        </div>
+        <VideoCard
+          id={id}
+          {...video}
+          alt={alt}
+          width={STAGE.phone.width * 2}
+          height={STAGE.phone.height * 2}
+          note={note}
+          bar={<SceneBar label={label} />}
+          caption={(seconds) => <Steps steps={steps} active={stepAt(stepTimes, momentAt((seconds + FIRST_MOMENT) % total))} />}
+        />
       </div>
     </div>
   );

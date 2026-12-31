@@ -1,4 +1,6 @@
 import { ROUTE_STORY } from "../../content/operation";
+import poster from "../../videos/expedicao.webp";
+import video from "../../videos/expedicao.mp4";
 import { Story, type StageProps } from "../Story";
 import { boxStyle, clamp01, ease, mix, mixBox, type Box } from "../timing";
 import { DriverPhone } from "./DriverPhone";
@@ -97,24 +99,8 @@ export function RouteStage({ time, phone }: StageProps) {
 
 export function RouteStory() {
   return (
-    <Story
-      content={ROUTE_STORY}
-      duration={20}
-      screens={4.8}
-      captionTimes={[
-        [1.9, 2.9],
-        [5.2, 6.1],
-        [18.2, 19.1],
-      ]}
-      chapters={[
-        [0, 2],
-        [2, 5.2],
-        [5.2, 18.2],
-        [18.2, 20],
-      ]}
-      stills={[0.5, 4, 8.3, 10.95, 19.8]}
-    >
-      {({ time, phone }) => <RouteStage time={time} phone={phone} />}
+    <Story content={ROUTE_STORY} duration={20} pace={0.85} stepTimes={[0, 2.4, 5.4, 18.4]} video={{ src: video, poster }}>
+      {(stage) => <RouteStage {...stage} />}
     </Story>
   );
 }

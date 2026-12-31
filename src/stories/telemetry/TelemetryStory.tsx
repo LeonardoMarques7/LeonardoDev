@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
 import { TELEMETRY_STORY } from "../../content/operation";
+import poster from "../../videos/telemetria.webp";
+import video from "../../videos/telemetria.mp4";
 import { SideMenu } from "../Icon";
 import { Story, type StageProps } from "../Story";
 import { ease } from "../timing";
@@ -59,7 +60,7 @@ function MachineRow({ machine, index, cpu, phase, phone }: { machine: Machine; i
   );
 }
 
-export function TelemetryStage({ time, phone, drift }: StageProps & { drift: number }) {
+export function TelemetryStage({ time, phone }: StageProps) {
   const phase = phaseAt(time);
   // A câmera aproxima da linha com problema; no celular, desce até o registro
   const near = ease(2, 4, time) * (1 - ease(6, 8, time));
@@ -90,7 +91,7 @@ export function TelemetryStage({ time, phone, drift }: StageProps & { drift: num
             ))}
           </div>
           {MACHINES.map((machine, index) => (
-            <MachineRow key={machine.name} machine={machine} index={index} cpu={cpuAt(index, time, drift)} phase={phase} phone={phone} />
+            <MachineRow key={machine.name} machine={machine} index={index} cpu={cpuAt(index, time)} phase={phase} phone={phone} />
           ))}
         </div>
         {phone && (
@@ -108,35 +109,10 @@ export function TelemetryStage({ time, phone, drift }: StageProps & { drift: num
   );
 }
 
-/** Os números oscilam um pouco sozinhos enquanto a tela está à vista. */
-function LiveTelemetry({ running, ...stage }: StageProps & { running: boolean }) {
-  const [drift, setDrift] = useState(0);
-  useEffect(() => {
-    if (!running) return;
-    const timer = setInterval(() => setDrift((value) => value + 0.0045), 250);
-    return () => clearInterval(timer);
-  }, [running]);
-  return <TelemetryStage {...stage} drift={drift} />;
-}
-
 export function TelemetryStory() {
   return (
-    <Story
-      content={TELEMETRY_STORY}
-      duration={10}
-      screens={3.4}
-      captionTimes={[
-        [2, 4],
-        [6, 8],
-      ]}
-      chapters={[
-        [0, 3],
-        [3, 7],
-        [7, 10],
-      ]}
-      stills={[0, 5, 10]}
-    >
-      {({ visible, calm, ...stage }) => <LiveTelemetry {...stage} running={visible && !calm} />}
+    <Story content={TELEMETRY_STORY} duration={10} pace={0.7} stepTimes={[0, 2.4, 6.8]} video={{ src: video, poster }}>
+      {(stage) => <TelemetryStage {...stage} />}
     </Story>
   );
 }

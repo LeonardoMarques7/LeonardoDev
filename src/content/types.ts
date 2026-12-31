@@ -18,16 +18,15 @@ export interface Milestone {
   text: string;
 }
 
-export interface StoryCaption {
-  title: string;
-  text: string;
-}
-
-/** Textos de uma história contada pela rolagem, em src/stories. */
+/** Textos de uma cena da LBN, em src/stories. */
 export interface StoryText {
   id: string;
-  topic: string;
-  captions: readonly StoryCaption[];
+  /** Nome na barra da janela. */
+  label: string;
+  title: string;
+  text: string;
+  /** Legendas que acompanham a cena. */
+  steps: readonly string[];
   /** O que a cena mostra, para quem usa leitor de tela. */
   alt: string;
   note: string;

@@ -23,15 +23,11 @@ export function mixBox(from: Box, to: Box, amount: number): Box {
 
 export const boxStyle = ([left, top, width, height]: Box) => ({ left, top, width, height });
 
-/** Quanto da história já passou, pela posição do trilho em relação à tela. */
-export function trackProgress(top: number, trackHeight: number, viewport: number): number {
-  return clamp01(-top / Math.max(1, trackHeight - viewport));
-}
+/** Legenda que vale no momento `time`. */
+export const stepAt = (starts: readonly number[], time: number) => Math.max(0, starts.findLastIndex((start) => time >= start));
 
-/** Opacidade da legenda `index` quando a história está no momento `moment`, que anda de 0 até a última. */
-export function captionOpacity(index: number, moment: number): number {
-  return moment < index ? ease(index - 0.4, index, moment) : 1 - ease(index, index + 0.4, moment);
-}
+/** A cena some e volta de leve ao recomeçar. */
+export const sceneOpacity = (clock: number, total: number) => Math.min(ease(0, 0.35, clock), 1 - ease(total - 0.35, total, clock));
 
 const BRL = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 0 });
 export const formatAmount = (value: number) => BRL.format(value);

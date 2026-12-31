@@ -31,10 +31,10 @@ export function phaseAt(time: number): Phase {
   return trouble(time) > 0.8 ? "alert" : "normal";
 }
 
-/** Uso do processador, em %, com uma oscilação pequena que `drift` faz andar. */
-export function cpuAt(index: number, time: number, drift: number): number {
+/** Uso do processador, em %, com uma oscilação pequena. */
+export function cpuAt(index: number, time: number): number {
   const base = MACHINES[index]?.cpu ?? 0;
-  const k = time / 10 + drift;
+  const k = time / 10;
   const noise = 3 * Math.sin(k * 19 + index * 2) + 2.2 * Math.sin(k * 43 + index) + 1.4 * Math.sin(k * 87 + index * 3);
   const high = index === TROUBLED ? trouble(time) : 0;
   return 100 * clamp01(((base + noise) * (1 - high) + (91 + noise * 0.55) * high) / 100);
